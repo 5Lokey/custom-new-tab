@@ -3,7 +3,6 @@
   const path = location.pathname.toLowerCase();
   let id = "";
   if (host.includes("wikipedia.org")) id = "wiki";
-  else if (host.includes("youtube.com")) id = "youtube";
   else if (host.startsWith("mail.")) id = "gmail";
   else if (host.startsWith("drive.")) id = "drive";
   else if (host.startsWith("translate.")) id = "translate";

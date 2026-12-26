@@ -2212,7 +2212,6 @@ render();
     { id: "calendar", ru: "Календарь", en: "Calendar" },
     { id: "gemini", ru: "Gemini", en: "Gemini" },
     { id: "maps", ru: "Карты", en: "Maps" },
-    { id: "youtube", ru: "YouTube", en: "YouTube" },
     { id: "wiki", ru: "Википедия", en: "Wikipedia" }
   ];
 

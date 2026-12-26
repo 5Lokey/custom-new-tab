@@ -2,7 +2,7 @@
 
 [Читать на русском](README.ru.md)
 
-An unofficial New Tab page (Manifest V3) for Chrome, Thorium, and other Chromium browsers inspired by Google's layout, built from scratch without the bottom clutter and with a few small tweaks. It also applies calm graphite tones (customizable if you want) to several Google services and Wikipedia, plus minor tweaks for YouTube.
+An unofficial New Tab page (Manifest V3) for Chrome, Thorium, and other Chromium browsers inspired by Google's layout, built from scratch without the bottom clutter and with a few small tweaks. It also applies calm graphite tones (customizable if you want) to several Google services and Wikipedia.
 
 ## What's inside
 
@@ -19,6 +19,6 @@ An unofficial New Tab page (Manifest V3) for Chrome, Thorium, and other Chromium
 
 ---
 
-Made for personal use; the entire extension is AI-generated. Not affiliated with Google, YouTube, or Wikipedia.
+Made for personal use; the entire extension is AI-generated. Not affiliated with Google or Wikipedia.
 
 ps: this is my very first GitHub repo, hope it gets at least a little traction, feel free to tweak the code however you like, I don't mind ;_;. There might be some visual or other bugs — I tried to iron them out, and again it was made with AI. If you spot even a tiny flaw, I'm happy to polish the extension as far as it can go, no trouble at all ^____^
