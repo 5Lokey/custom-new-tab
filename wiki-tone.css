@@ -1,0 +1,116 @@
+:root:not([data-nt-off]) {
+  color-scheme: dark !important;
+  --background-color-base: #1c1e24 !important;
+  --background-color-neutral-subtle: #242730 !important;
+  --background-color-neutral: #2d313b !important;
+  --background-color-interactive: #242730 !important;
+  --background-color-interactive-subtle: #20232b !important;
+  --color-base: #e8eaed !important;
+  --color-emphasized: #f1f3f4 !important;
+  --color-subtle: #9aa0a6 !important;
+  --color-progressive: #8ab4f8 !important;
+  --color-progressive--hover: #aecbfa !important;
+  --color-progressive--active: #669df6 !important;
+  --color-visited: #c58af9 !important;
+  --border-color-base: rgba(255, 255, 255, 0.12) !important;
+  --border-color-subtle: rgba(255, 255, 255, 0.08) !important;
+  --border-color-muted: rgba(255, 255, 255, 0.06) !important;
+}
+
+html:not([data-nt-off]),
+html:not([data-nt-off]) body,
+html:not([data-nt-off]) .mw-page-container,
+html:not([data-nt-off]) .mw-page-container-inner,
+html:not([data-nt-off]) .vector-header-container,
+html:not([data-nt-off]) .vector-header,
+html:not([data-nt-off]) .vector-sticky-header,
+html:not([data-nt-off]) .vector-column-start,
+html:not([data-nt-off]) .vector-column-end,
+html:not([data-nt-off]) .vector-toc,
+html:not([data-nt-off]) .vector-pinnable-element,
+html:not([data-nt-off]) #mw-panel-toc,
+html:not([data-nt-off]) .mw-body,
+html:not([data-nt-off]) #content {
+  background-color: #1c1e24 !important;
+  background-image: none !important;
+  color: #e8eaed !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html:not([data-nt-off]) a {
+  color: #8ab4f8 !important;
+}
+html:not([data-nt-off]) a:visited {
+  color: #c58af9 !important;
+}
+html:not([data-nt-off]) a.new,
+html:not([data-nt-off]) a.new:visited {
+  color: #f28b82 !important;
+}
+
+html:not([data-nt-off]) .infobox,
+html:not([data-nt-off]) .navbox,
+html:not([data-nt-off]) .vertical-navbox,
+html:not([data-nt-off]) .wikitable,
+html:not([data-nt-off]) .toc,
+html:not([data-nt-off]) .thumbinner,
+html:not([data-nt-off]) .catlinks,
+html:not([data-nt-off]) .ambox,
+html:not([data-nt-off]) .mbox-small,
+html:not([data-nt-off]) pre,
+html:not([data-nt-off]) code,
+html:not([data-nt-off]) blockquote {
+  background-color: #242730 !important;
+  color: #e8eaed !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html:not([data-nt-off]) .wikitable > tr > th,
+html:not([data-nt-off]) .wikitable > * > tr > th,
+html:not([data-nt-off]) .infobox th,
+html:not([data-nt-off]) .navbox-title,
+html:not([data-nt-off]) .navbox-abovebelow {
+  background-color: #2d313b !important;
+  color: #f1f3f4 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html:not([data-nt-off]) .wikitable > tr > td,
+html:not([data-nt-off]) .wikitable > * > tr > td,
+html:not([data-nt-off]) .infobox td {
+  background-color: #242730 !important;
+  color: #e8eaed !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html:not([data-nt-off]) .cdx-text-input__input,
+html:not([data-nt-off]) #searchInput,
+html:not([data-nt-off]) input[type="search"],
+html:not([data-nt-off]) input[type="text"],
+html:not([data-nt-off]) .cdx-button,
+html:not([data-nt-off]) .vector-dropdown-content,
+html:not([data-nt-off]) .vector-menu-content {
+  background-color: #2d313b !important;
+  color: #e8eaed !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html:not([data-nt-off]) .mw-logo-wordmark,
+html:not([data-nt-off]) .mw-logo-tagline,
+html:not([data-nt-off]) .vector-icon,
+html:not([data-nt-off]) .mw-ui-icon {
+  filter: invert(0.88) hue-rotate(180deg) !important;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4a4f5c transparent;
+}
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #4a4f5c;
+  border-radius: 999px;
+}

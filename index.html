@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Новая вкладка</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #202124;
+      color: #e8eaed;
+      font-family: "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 24px 8vh 68px;
+      position: relative;
+    }
+
+    .left-rail {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      z-index: 15;
+    }
+    .rail-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e8eaed;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .rail-btn:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .topbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      z-index: 15;
+    }
+    .topbar a, .apps-btn {
+      color: #e8eaed;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .apps-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+    .apps-btn:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .apps-menu {
+      display: none;
+      position: fixed;
+      top: 56px;
+      right: 18px;
+      width: 288px;
+      background: #28292c;
+      border: 8px solid #1f2023;
+      border-radius: 22px;
+      padding: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      z-index: 25;
+    }
+    .apps-menu.open { display: grid; }
+    .apps-menu a {
+      color: #e8eaed;
+      text-decoration: none;
+      font-size: 12px;
+      padding: 10px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      text-align: center;
+    }
+    .apps-menu a:hover { background: rgba(255, 255, 255, 0.08); }
+    .apps-menu img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .logo {
+      font-size: 86px;
+      font-weight: 500;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+      user-select: none;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: min(636px, 92vw);
+      margin-bottom: 24px;
+      z-index: 12;
+    }
+    .search-box {
+      width: 100%;
+      height: 48px;
+      border-radius: 24px;
+      background: #303134;
+      border: 1px solid #5f6368;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px 0 12px;
+    }
+    .search-box:hover, .search-box:focus-within {
+      background: #303134;
+      border-color: #303134;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+    .search-wrap.has-suggestions .search-box {
+      border-radius: 24px 24px 0 0;
+      border-color: #303134;
+      border-bottom: 1px solid #444746;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .search-box input[type="search"] {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: #e8eaed;
+      font-size: 16px;
+      outline: none;
+      padding: 0 6px;
+    }
+    .search-box input[type="search"]::-webkit-search-cancel-button {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+    .tool-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #bdc1c6;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+    .tool-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .ai-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 16px;
+      border: 1px solid #5f6368;
+      background: #202124;
+      color: #e8eaed;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ai-btn:hover { background: #3c4043; border-color: #8ab4f8; }
+
+    .suggestions {
+      display: none;
+      position: absolute;
+      top: 48px;
+      left: 0;
+      right: 0;
+      background: #303134;
+      border-radius: 0 0 24px 24px;
+      padding: 6px 0 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+      list-style: none;
+      overflow: hidden;
+    }
+    .search-wrap.has-suggestions .suggestions { display: block; }
+    .suggestions li {
+      padding: 8px 18px;
+      font-size: 15px;
+      color: #e8eaed;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .suggestions li:hover, .suggestions li.active {
+      background: #3c4043;
+    }
+    .suggestions svg { color: #9aa0a6; flex-shrink: 0; }
+
+    .search-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .g-btn {
+      background: #303134;
+      border: 1px solid #303134;
+      border-radius: 6px;
+      color: #e8eaed;
+      font-size: 14px;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+    .g-btn:hover { border-color: #5f6368; }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 600px;
+    }
+    .tile {
+      width: 112px;
+      padding: 12px 6px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #e8eaed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+    .tile:hover { background: rgba(255, 255, 255, 0.08); }
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #303134;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      overflow: hidden;
+    }
+    .icon img { width: 24px; height: 24px; object-fit: cover; border-radius: 4px; }
+    .icon img.custom { width: 100%; height: 100%; border-radius: 50%; }
+    .label {
+      font-size: 12px;
+      max-width: 104px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .edit-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #3c4043;
+      color: #e8eaed;
+      font-size: 13px;
+      cursor: pointer;
+      opacity: 0;
+    }
+    .tile:hover .edit-btn { opacity: 1; }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: min(400px, 92vw);
+      background: #292a2d;
+      border: 1px solid #3c4043;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal h3 { font-size: 16px; font-weight: 500; }
+    .modal label { font-size: 12px; color: #9aa0a6; display: flex; flex-direction: column; gap: 6px; }
+    .modal input[type="text"], .modal input[type="file"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #5f6368;
+      background: #202124;
+      color: #e8eaed;
+      font-size: 14px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 18px;
+      border: 1px solid #5f6368;
+      background: transparent;
+      color: #8ab4f8;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.primary { background: #8ab4f8; color: #202124; border-color: #8ab4f8; font-weight: 500; }
+    .btn.danger { color: #f28b82; border-color: #f28b82; margin-right: auto; }
+  </style>
+</head>
+<body>
+  <aside class="left-rail">
+    <a class="rail-btn" id="railGoogle" title="Google">
+      <svg width="24" height="24" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.83z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.87-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.11A12 12 0 0 0 12 24z"/>
+        <path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.6H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.4l4-3.11z"/>
+        <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.6l4 3.11c.95-2.85 3.6-4.96 6.73-4.96z"/>
+      </svg>
+    </a>
+    <a class="rail-btn" id="railLabs" title="Search Labs (ИИ-эксперименты)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 3h6M10 3v5.4L4.8 17.6A2.2 2.2 0 0 0 6.7 21h10.6a2.2 2.2 0 0 0 1.9-3.4L14 8.4V3"/>
+        <path d="M7.5 15h9"/>
+      </svg>
+    </a>
+  </aside>
+
+  <div class="topbar">
+    <a id="topMail">Почта</a>
+    <a id="topImages">Картинки</a>
+    <button type="button" class="apps-btn" id="appsBtn" title="Приложения Google" aria-label="Приложения Google">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
+        <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+        <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="apps-menu" id="appsMenu"></div>
+
+  <div class="logo">Google</div>
+
+  <div class="search-wrap" id="searchWrap">
+    <form class="search-box" id="searchForm" method="get" autocomplete="off">
+      <button type="button" class="tool-btn" id="uploadTrigger" title="Поиск по изображению (загрузить файл)">+</button>
+      <input type="search" id="queryInput" name="q" placeholder="" autocomplete="off" autofocus>
+      <button type="button" class="tool-btn" id="kbdBtn" title="Экранная клавиатура">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+        </svg>
+      </button>
+      <button type="button" class="tool-btn" id="voiceBtn" title="Голосовой поиск">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+        </svg>
+      </button>
+      <button type="button" class="tool-btn" id="lensBtn" title="Поиск по картинке (Google Объектив)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+      <button type="button" class="ai-btn" id="aiBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/><path d="M19 3l.6 1.8L21.4 5.4l-1.8.6L19 7.8l-.6-1.8-1.8-.6 1.8-.6z"/>
+        </svg>
+        Режим ИИ
+      </button>
+    </form>
+    <ul class="suggestions" id="suggestionsList"></ul>
+  </div>
+
+  <div class="search-actions">
+    <button type="button" class="g-btn" id="doSearchBtn">Поиск в Google</button>
+    <button type="button" class="g-btn" id="luckyBtn">Мне повезёт!</button>
+  </div>
+
+  <form id="lensUploadForm" method="post" enctype="multipart/form-data" hidden>
+    <input type="file" id="lensFile" name="encoded_image" accept="image/*">
+  </form>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3 id="modalTitle">Добавить ярлык</h3>
+      <label>Название
+        <input type="text" id="scName" placeholder="Например, YouTube">
+      </label>
+      <label>URL сайта
+        <input type="text" id="scUrl" placeholder="youtube.com">
+      </label>
+      <label>Своя картинка иконки (необязательно)
+        <input type="file" id="scIconFile" accept="image/*">
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn danger" id="scDelete" hidden>Удалить</button>
+        <button type="button" class="btn" id="scCancel">Отмена</button>
+        <button type="button" class="btn primary" id="scSave">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

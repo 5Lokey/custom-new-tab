@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Google New Tab",
+  "version": "1.0",
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "permissions": [
+    "history",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://suggestqueries.google.com/*",
+    "https://www.google.com/*",
+    "https://wikipedia.org*",
+    "https://wikipedia.org*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "google-tone.css"
+      ],
+      "matches": [
+        "https://www.google.com/search*",
+        "https://mail.google.com/*",
+        "https://drive.google.com/*",
+        "https://translate.google.com/*",
+        "https://photos.google.com/*",
+        "https://calendar.google.com/*",
+        "https://gemini.google.com/*",
+        "https://maps.google.com/*",
+        "https://www.youtube.com/*",
+        "https://www.google.com/imghp*",
+        "https://images.google.com/*",
+        "https://www.google.com/maps*"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "site-toggle.js"
+      ]
+    },
+    {
+      "js": [
+        "translate-tone.js"
+      ],
+      "matches": [
+        "https://translate.google.com/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "css": [
+        "wiki-tone.css"
+      ],
+      "matches": [
+        "https://ru.wikipedia.org/*"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "site-toggle.js"
+      ]
+    }
+  ]
+}
