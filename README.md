@@ -15,7 +15,7 @@ An unofficial New Tab page (Manifest V3) for Chrome, Thorium, and other Chromium
 
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Click **Load unpacked** and select the project folder (excluding `.bak` files).
-3. Open a new tab (`Ctrl + T`).
+3. Open a new tab (`Ctrl + T`). If the browser opens regular Google on startup, switch `chrome://settings/onStartup` to open the New Tab page; the built-in footer in newer Chrome versions can be hidden via right-click.
 
 ---
 
