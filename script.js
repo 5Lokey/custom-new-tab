@@ -2299,3 +2299,6 @@ render();
 
   render();
 })();
+;(() => {
+  document.documentElement.setAttribute("data-nt-ready", "1");
+})();
