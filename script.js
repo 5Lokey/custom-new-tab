@@ -505,7 +505,26 @@ render();
   });
 })();
 
-
+;(() => {
+  const key = "google_nt_shortcuts_v2";
+  const cur = JSON.parse(localStorage.getItem(key) || "[]");
+  if (Array.isArray(cur) && cur.length > 0) return;
+  const gDom = "google" + ".com";
+  const defaults = [
+    { name: "YouTube",      url: "https://www." + "youtube" + ".com", icon: "" },
+    { name: "Steam",        url: "https://steampowered.com",    icon: "" },
+    { name: "Gmail",        url: "https://" + "mail." + gDom,         icon: "" },
+    { name: "Steam Trader", url: "https://steam-trader.com",          icon: "" },
+    { name: "Xone",         url: "https://xone.fun",                  icon: "" },
+    { name: "Twitch",       url: "https://twitch.tv",             icon: "" },
+    { name: "Socialclub",   url: "https://rockstargames.com", icon: "" },
+    { name: "Почта",        url: "https://mail.ru",                   icon: "" },
+    { name: "ScrapTF",      url: "https://scrap.tf",                  icon: "" },
+    { name: "BackPackTF",   url: "https://backpack.tf",               icon: "" }
+  ];
+  localStorage.setItem(key, JSON.stringify(defaults));
+  location.reload();
+})();
 
 ;(() => {
   if (window.__scPresetsLoaded) return;
@@ -2006,8 +2025,8 @@ render();
     ".nt-cust-reset:hover{background:rgba(255,255,255,.06);color:#e8eaed}" +
     ".search-box:focus-within{border-color:var(--nt-accent)!important}" +
     "#grid .tile:hover .icon{border-color:var(--nt-accent)!important}" +
-    "body.nt-hide-grid #grid{display:none!important}" +
-    "body.nt-logo-hidden .logo{display:none!important}" +
+    "body.nt-hide-grid #grid{opacity:0!important;pointer-events:none!important}" +
+    "body.nt-logo-hidden .logo{opacity:0!important;pointer-events:none!important}" +
     "html:has(body.nt-bg-plain),body.nt-bg-plain{background-image:none!important}" +
     "html:has(body.nt-bg-dots),body.nt-bg-dots{background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px)!important;background-size:26px 26px!important}" +
     "body.nt-light.nt-bg-dots{background-image:radial-gradient(rgba(31,35,43,.09) 1px,transparent 1px)!important;background-size:26px 26px!important}" +
@@ -2055,7 +2074,7 @@ render();
     const logo = document.querySelector(".logo");
     if (logo) {
       logo.style.setProperty("font-size", cfg.logoSize + "px", "important");
-      renderLogoText();
+      if (cfg.logoColor !== "hidden") renderLogoText();
     }
 
     document.body.classList.toggle("nt-logo-hidden", cfg.logoColor === "hidden");

@@ -340,7 +340,7 @@
     .btn.primary { background: #8ab4f8; color: #202124; border-color: #8ab4f8; font-weight: 500; }
     .btn.danger { color: #f28b82; border-color: #f28b82; margin-right: auto; }
   </style>
-  <style id="ntAntiFlash">html:not([data-nt-ready]) body{opacity:0!important}#kbdBtn,#lensBtn,#grid>button.tile,.search-actions,.buttons{display:none!important}</style><script src="boot.js"></script>
+  <style id="ntAntiFlash">body{transition:opacity .08s ease}html:not([data-nt-ready]) body{opacity:0!important}#kbdBtn,#lensBtn,#grid>button.tile,.search-actions,.buttons{display:none!important}</style><script src="boot.js"></script>
 </head>
 <body>
   <aside class="left-rail">
@@ -438,5 +438,6 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="theme-plus.js" defer></script>
 </body>
 </html>
